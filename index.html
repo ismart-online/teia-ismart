@@ -197,6 +197,10 @@
 
   /* map */
   #universe{width:100%;height:560px;border-radius:18px;background:radial-gradient(700px 500px at 50% 40%,#052a5c,#001233);display:block;cursor:pointer}
+  .teia-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .tfil{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:20px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+  .tfil:hover{border-color:var(--pri);color:var(--txt)}
+  .tfil.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(0,142,212,.4)}
   .map-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mut)}
   .map-legend b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
   .node-card{position:absolute;background:var(--card);border:1px solid var(--pri);border-radius:14px;padding:14px;width:230px;box-shadow:var(--shadow);z-index:5}
@@ -298,7 +302,7 @@
           </div>
           <div style="padding:2px 10px 12px">
             <div class="fact"><span class="ic">📍</span> Praça São Paulo</div>
-            <div class="fact"><span class="ic">🎯</span> Sonho: cursar Medicina</div>
+            <div class="fact"><span class="ic">🎯</span> Sonho: Engenharia da Computação 💻</div>
             <div class="fact"><span class="ic">💛</span> Você já ajudou <b>7 pessoas</b> aqui</div>
           </div>
         </div>
@@ -311,7 +315,7 @@
 
         <div class="card" style="margin-top:16px;padding:8px">
           <div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;padding:8px">Suas constelações ✦</div>
-          <div class="side-link" onclick="openConstelacao('med')"><span class="ic">🩺</span><div>Quero ser Médico(a)<small>constelação · 1,2 mil pessoas</small></div></div>
+          <div class="side-link" onclick="openConstelacao('comp')"><span class="ic">💻</span><div>Amo Tecnologia<small>constelação · 1,4 mil pessoas</small></div></div>
           <div class="side-link" onclick="openConstelacao('vest')"><span class="ic">🎓</span><div>Vou prestar vestibular<small>constelação · 840 pessoas</small></div></div>
           <div class="side-link" onclick="openConstelacao('praca')"><span class="ic">📍</span><div>Praça São Paulo<small>constelação · 3,4 mil pessoas</small></div></div>
         </div>
@@ -335,28 +339,28 @@
           </div>
         </div>
 
-        <!-- HOOK: alguém precisa de você -->
+        <!-- HISTÓRIA QUE INSPIRA: estudar fora -->
         <div class="card help-card post">
-          <span class="ai-tag" style="border-color:rgba(142,198,178,.4);background:rgba(142,198,178,.12);color:var(--green)"><span class="dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span> Alguém precisa de você</span>
+          <span class="ai-tag" style="border-color:rgba(142,198,178,.4);background:rgba(142,198,178,.12);color:var(--green)"><span class="dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span> Uma história pra te inspirar hoje</span>
           <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
-            <div class="avatar" style="width:46px;height:46px;font-size:15px;background:linear-gradient(135deg,#ebea70,#ee2d67)">LM</div>
-            <div><div style="font-weight:700">Lucas, 8º ano <span class="pill ef">8º EF</span></div><div class="muted" style="font-size:12.5px">Praça São Paulo · entrou faz 2 meses</div></div>
+            <div class="avatar" style="width:46px;height:46px;font-size:15px;background:linear-gradient(135deg,#8ec6b2,#00bdf2)">BL</div>
+            <div><div style="font-weight:700">Beatriz Lima <span class="pill alu">Estudou fora 🌍</span></div><div class="muted" style="font-size:12.5px">Ciência da Computação · intercâmbio no Canadá · veio da Praça SP</div></div>
           </div>
-          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">“Tô com medo de não dar conta do ISMART e da escola ao mesmo tempo 😥 alguém que já passou por isso pode me dar uma dica?”</p>
-          <p class="mut2" style="font-size:12px;margin-top:8px">Você já passou por isso no 8º ano. Sua resposta pode mudar a semana dele. 💛</p>
-          <button class="btn" style="width:100%;margin-top:10px" onclick="toast('Que bom! O Lucas vai receber sua mensagem 💛')">Responder o Lucas</button>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">“Eu era de escola pública em SP e nunca imaginei sair do país. No 1º EM eu tava perdida igual muita gente. Anos depois, consegui uma bolsa pra estudar Computação no Canadá 🇨🇦. Se ninguém da sua família fez isso ainda, tudo bem — você pode ser a primeira.”</p>
+          <p class="mut2" style="font-size:12px;margin-top:8px">A Beatriz começou onde você está agora. 💙</p>
+          <button class="btn" style="width:100%;margin-top:10px" onclick="toast('Abrindo a história completa da Beatriz 🌍')">Ver a história da Beatriz</button>
         </div>
 
         <!-- MIRROR -->
         <div class="card mirror post">
           <span class="ai-tag"><span class="dot"></span> Alguém que começou igualzinho você</span>
-          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">A <b>Marina</b> também estudava em escola pública na Praça SP e sonhava com Medicina — exatamente como você. Hoje ela está na <b>USP</b>. Dá pra chegar lá. 💜</p>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">O <b>Pedro</b> também estudava em escola pública na Praça SP e amava matemática — igual você. Hoje ele faz <b>Engenharia da Computação na USP</b>. Dá pra chegar lá. 💙</p>
           <div class="vs">
             <div class="person"><div class="avatar" style="width:52px;height:52px;font-size:17px;margin:0 auto;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div><div style="font-size:12px;margin-top:6px">Você agora</div><div class="mut2" style="font-size:11px">1º EM</div></div>
             <div class="arrow">→</div>
-            <div class="person"><div class="avatar" style="width:52px;height:52px;font-size:17px;margin:0 auto;background:linear-gradient(135deg,#00bdf2,#008ed4)">MA</div><div style="font-size:12px;margin-top:6px">A Marina hoje</div><div class="mut2" style="font-size:11px">Medicina USP</div></div>
+            <div class="person"><div class="avatar" style="width:52px;height:52px;font-size:17px;margin:0 auto;background:linear-gradient(135deg,#008ed4,#00bdf2)">PA</div><div style="font-size:12px;margin-top:6px">O Pedro hoje</div><div class="mut2" style="font-size:11px">Eng. Computação USP</div></div>
           </div>
-          <button class="btn" style="width:100%" onclick="openMirror()">Ver a história dela</button>
+          <button class="btn" style="width:100%" onclick="openMirror()">Ver a história dele</button>
         </div>
 
         <!-- highlight rail (replaces stories) -->
@@ -391,7 +395,7 @@
 
         <div class="card why" style="margin-top:16px">
           <span class="ai-tag"><span class="dot"></span> No seu momento</span>
-          <div class="goal">🎯 Você está no 1º EM — o começo do Ensino Médio, um ótimo momento pra conhecer quem já trilhou o caminho da Medicina. Sem pressa.<br><span class="mut2" style="font-size:11.5px">A gente só aparece quando pode ajudar de verdade.</span></div>
+          <div class="goal">🎯 Você está no 1º EM — o começo do Ensino Médio, um ótimo momento pra conhecer quem já trilhou o caminho da Engenharia da Computação. Sem pressa.<br><span class="mut2" style="font-size:11.5px">A gente só aparece quando pode ajudar de verdade.</span></div>
           <button class="btn sm" style="width:100%;margin-top:10px" onclick="go('mentors')">Quero conversar</button>
         </div>
 
@@ -412,7 +416,7 @@
           <div class="avatar" style="width:104px;height:104px;font-size:36px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
           <div style="flex:1;padding-bottom:6px">
             <div style="font-size:24px;font-weight:800">Tais Santos</div>
-            <div class="muted" style="margin-top:4px">Praça São Paulo · entrou em 2024 · sonha com Medicina 🩺</div>
+            <div class="muted" style="margin-top:4px">Praça São Paulo · entrou em 2024 · sonha com Engenharia da Computação 💻</div>
             <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
               <span class="pill em">1º ano do Ensino Médio</span>
               <span class="pill alu">💛 já ajudou 7 pessoas</span>
@@ -457,7 +461,7 @@
             <div class="badge got"><div class="ic">🤝</div>Falei com um mentor</div>
             <div class="badge got"><div class="ic">💛</div>Ajudei alguém</div>
             <div class="badge"><div class="ic">🎓</div>Aprovação</div>
-            <div class="badge"><div class="ic">🩺</div>Curso dos sonhos</div>
+            <div class="badge"><div class="ic">💻</div>Curso dos sonhos</div>
           </div>
         </div>
       </div>
@@ -490,7 +494,16 @@
 
   <!-- ================= MAP / COMUNIDADE ================= -->
   <section class="page" id="page-map">
-    <div class="section-h"><h2>🕸️ A Teia Ismart</h2><p>Cada pontinho é uma pessoa que passou pelo ISMART, igual você — e os fios são as conexões reais entre vocês. Toque em um pra conhecer.</p></div>
+    <div class="section-h"><h2>🕸️ A Teia Ismart</h2><p>Cada pontinho é uma pessoa que passou pelo ISMART, igual você — e os fios são as conexões reais entre vocês. Filtre por carreira, ou veja o caminho de quem chegou onde você sonha.</p></div>
+    <div class="teia-controls">
+      <button class="tfil active" id="tfilAll" onclick="setFilter(null,this)">Tudo</button>
+      <button class="tfil" onclick="setFilter('comp',this)">💻 Eng. Computação</button>
+      <button class="tfil" onclick="setFilter('dir',this)">⚖️ Direito</button>
+      <button class="tfil" onclick="setFilter('fora',this)">🌍 Estudou fora</button>
+      <button class="tfil" onclick="setFilter('sup',this)">🎓 Ensino Superior</button>
+      <button class="tfil" onclick="setFilter('SP',this)">📍 Praça SP</button>
+      <button class="tfil" style="margin-left:auto" onclick="togglePath(this)">✨ Meu caminho até a Computação</button>
+    </div>
     <div class="card" style="padding:8px;position:relative;margin-top:12px">
       <canvas id="universe"></canvas>
       <div id="nodeCard"></div>
@@ -498,7 +511,7 @@
     <div class="map-legend">
       <span><b style="background:#ebea70"></b>Ensino Fundamental (8º e 9º)</span>
       <span><b style="background:#00bdf2"></b>Ensino Médio (1º, 2º, 3º)</span>
-      <span><b style="background:#008ed4"></b>Ensino Superior</span>
+      <span><b style="background:#934a7d"></b>Ensino Superior</span>
       <span><b style="background:#8ec6b2"></b>Já formados (Alumni)</span>
       <span><b style="background:#ee2d67"></b>Você</span>
     </div>
@@ -574,7 +587,7 @@ function av(init,grad){return `<div class="avatar" style="width:44px;height:44px
 
 /* ============ DATA ============ */
 const highlights=[
-  {n:'Marina',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',ic:'🩺',d:'De escola pública na Praça SP → Medicina na USP'},
+  {n:'Larissa',i:'LR',g:'linear-gradient(135deg,#00bdf2,#008ed4)',ic:'💻',d:'De escola pública na Praça SP → Eng. da Computação na USP'},
   {n:'João Pedro',i:'JP',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',ic:'💻',d:'Errou em 3 seletivos e hoje é dev. “A queda faz parte.”'},
   {n:'Rafael',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',ic:'⚖️',d:'Era tímido no 9º ano. Hoje faz Direito e estagia.'},
   {n:'Bruna',i:'BR',g:'linear-gradient(135deg,#ebea70,#ee2d67)',ic:'👩‍💼',d:'Primeira da família na faculdade. Hoje é advogada.'},
@@ -582,55 +595,56 @@ const highlights=[
 ];
 
 const posts=[
-  {n:'Marina Alves',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',st:'sup',sub:'Medicina · USP · Praça SP',
-   ai:'Ela começou parecido com você',
-   body:'Passei em Medicina na USP! 🩺 Há uns anos eu era igualzinha a quem tá lendo isso: escola pública, com medo de não dar conta. Deu certo. Se você tá no EM sonhando com Med, me chama que eu respondo tudo 💜',
-   media:{ic:'🎓',cap:'Aprovada em Medicina · USP'},likes:342,cmts:[
-     {n:'Tais Santos',t:'Marina, eu tô no 1º EM querendo Med! Posso te chamar?'},
-     {n:'Lucas M.',t:'Que orgulho 💜'}]},
+  {n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',st:'sup',sub:'Engenharia da Computação · USP · Praça SP',
+   ai:'Ele começou parecido com você',
+   body:'Passei em Engenharia da Computação na USP! 💻 Há uns anos eu era igualzinho a quem tá lendo isso: escola pública, amava matemática mas com medo de não dar conta. Deu certo. Se você curte tecnologia e tá no EM, me chama que eu respondo tudo 💙',
+   media:{ic:'💻',cap:'Aprovado em Eng. da Computação · USP'},likes:361,cmts:[
+     {n:'Tais Santos',t:'Pedro, eu tô no 1º EM querendo Computação! Posso te chamar?'},
+     {n:'Lucas M.',t:'Que orgulho da nossa praça 💙'}]},
 
   {n:'João Pedro',i:'JP',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',sub:'Programador · ex-ISMART · Praça SP',
    ai:'Da mesma praça que você',
-   body:'Bora falar de fracasso? 🙃 Não passei em 3 seletivos antes do meu primeiro emprego. Achei que era o fim. Não era. Se você levou um não essa semana, respira: faz parte do caminho. Tô aqui se quiser conversar.',
+   body:'Bora falar de fracasso? 🙃 Não passei em 3 seletivos antes do meu primeiro emprego em tech. Achei que era o fim. Não era. Se você levou um não essa semana, respira: faz parte do caminho. Tô aqui se quiser conversar.',
    media:{ic:'▶️',cap:'História em vídeo · 1 min'},likes:520,cmts:[
      {n:'Bianca M.',t:'Precisava ouvir isso hoje. Obrigada 🙏'}]},
 
-  {n:'Bianca Mendes',i:'BM',g:'linear-gradient(135deg,#ee2d67,#ebea70)',st:'em3',sub:'3º EM · Praça RJ',
-   ai:'Da sua constelação: Vou prestar vestibular',
-   body:'Gente, como vocês organizam os estudos pra mais de um vestibular? 😅 Tô me perdendo. Toda dica é bem-vinda, principalmente de quem já passou por isso!',
-   media:null,likes:88,cmts:[
-     {n:'Marina Alves',t:'Faço um plano por semana, não por dia. Muda tudo. Te mando o meu!'}]},
+  {n:'Beatriz Lima',i:'BL',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',sub:'Ciência da Computação · intercâmbio no Canadá 🇨🇦',
+   ai:'Mostra que dá pra estudar fora',
+   body:'Nunca imaginei sair do país — escola pública, primeira da família na faculdade. Consegui uma bolsa e hoje estudo Computação fora 🌍. Se você acha que “isso não é pra mim”, era exatamente o que eu pensava. Pergunta o que quiser!',
+   media:{ic:'🌍',cap:'Intercâmbio · Ciência da Computação'},likes:428,cmts:[
+     {n:'Tais Santos',t:'Que inspirador, Beatriz! Como você conseguiu a bolsa?'}]},
 
-  {n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',st:'sup',sub:'Direito · Praça BH',
+  {n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#934a7d,#ee2d67)',st:'sup',sub:'Direito · PUC · Praça BH',
    ai:'Passou pela mesma dúvida que você',
    body:'Primeira audiência simulada no estágio 🎉 Quem me viu tímido no 9º ano não acreditaria. Se você tem vergonha de falar em público, saca só: dá pra mudar. Um passo de cada vez.',
    media:{ic:'⚖️',cap:'Primeiro estágio em Direito'},likes:204,cmts:[]}
 ];
 
 const suggestions=[
-  {n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#00bdf2,#008ed4)',sc:'#00bdf2',rz:'<b>Medicina · USP</b> — veio da mesma escola pública que você',
-   fios:[{ic:'🏫',t:'Estudou em escola pública, igual você'},{ic:'📍',t:'Também é da Praça São Paulo'},{ic:'🩺',t:'Sonhava com Medicina — e passou'},{ic:'😰',t:'Também tinha medo de não dar conta'}]},
-  {n:'Sofia Nunes',i:'SN',g:'linear-gradient(135deg,#ee2d67,#008ed4)',sc:'#ee2d67',rz:'<b>2º EM · Praça SP</b> — mesma constelação, mesmo sonho',
-   fios:[{ic:'📍',t:'Mesma praça: São Paulo'},{ic:'✦',t:'Mesma constelação: Ciências'},{ic:'🩺',t:'Também quer cursar Medicina'},{ic:'📚',t:'Está a 1 ano à sua frente no EM'}]},
-  {n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',sc:'#008ed4',rz:'<b>Engenharia · USP</b> — também amava matemática',
-   fios:[{ic:'🔢',t:'Também amava matemática no EM'},{ic:'🏅',t:'Foi medalhista de olimpíada, como você'},{ic:'📍',t:'Da Praça São Paulo'},{ic:'🎓',t:'Mostra que dá pra chegar na USP'}]}
+  {n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',sc:'#008ed4',rz:'<b>Eng. da Computação · USP</b> — também amava matemática',
+   fios:[{ic:'💻',t:'Também curtia tecnologia e matemática'},{ic:'🏅',t:'Foi medalhista de olimpíada, como você'},{ic:'📍',t:'Da Praça São Paulo'},{ic:'🎓',t:'Mostra que dá pra chegar na USP'}]},
+  {n:'Beatriz Lima',i:'BL',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',sc:'#8ec6b2',rz:'<b>Computação · estudou fora 🌍</b> — começou igual você',
+   fios:[{ic:'📍',t:'Mesma praça: São Paulo'},{ic:'🏫',t:'Escola pública, primeira da família na faculdade'},{ic:'💻',t:'Também ama tecnologia'},{ic:'🌍',t:'Mostra que dá pra estudar fora'}]},
+  {n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#934a7d,#ee2d67)',sc:'#934a7d',rz:'<b>Direito · PUC</b> — era tímido no 9º ano, como muita gente',
+   fios:[{ic:'📍',t:'Também veio de escola pública'},{ic:'✦',t:'Mesma vibe: quer transformar a própria história'},{ic:'🗣️',t:'Venceu a vergonha de falar em público'},{ic:'🎓',t:'Já está na faculdade — dá pra chegar'}]}
 ];
 
 const oportunidades=[
-  {ic:'🏅',t:'Olimpíada Brasileira de Matemática (OBMEP)',rz:'Você já foi medalhista — essa é a sua cara',cta:'Quero participar'},
-  {ic:'💛',t:'Imersão “Um dia na Medicina” · USP',rz:'Combina com seu sonho de cursar Medicina',cta:'Ver detalhes'},
-  {ic:'📍',t:'Encontro de Ciências · Praça São Paulo',rz:'Pertinho de você, sábado que vem',cta:'Confirmar presença'}
+  {ic:'🏅',t:'Olimpíada Brasileira de Matemática (OBMEP)',rz:'Você ama exatas — essa é a sua cara',cta:'Quero participar'},
+  {ic:'💻',t:'Imersão “Um dia programando” · USP',rz:'Combina com seu sonho de Eng. da Computação',cta:'Ver detalhes'},
+  {ic:'🌍',t:'Bolsa de intercâmbio em tecnologia',rz:'Pra quem sonha estudar Computação fora',cta:'Ver detalhes'},
+  {ic:'📍',t:'Encontro de Tecnologia · Praça São Paulo',rz:'Pertinho de você, sábado que vem',cta:'Confirmar presença'}
 ];
 
 const constelacoes={
-  med:{nome:'Quero ser Médico(a)',ic:'🩺',membros:'1,2 mil',
-    pergunta:'Como vocês lidam com o nervosismo antes das provas grandes? 😅',
-    membros_av:[{i:'MA',g:'#00bdf2'},{i:'CF',g:'#008ed4'},{i:'AL',g:'#8ec6b2'},{i:'SN',g:'#ee2d67'}],
-    ajuda:{n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#00bdf2,#008ed4)',txt:'passou em Medicina na USP — topa te ajudar aqui na constelação'}},
+  comp:{nome:'Amo Tecnologia',ic:'💻',membros:'1,4 mil',
+    pergunta:'Qual linguagem de programação vocês recomendam pra quem tá começando? 👩‍💻',
+    membros_av:[{i:'PA',g:'#008ed4'},{i:'JP',g:'#8ec6b2'},{i:'BL',g:'#00bdf2'},{i:'SN',g:'#ee2d67'}],
+    ajuda:{n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',txt:'faz Eng. da Computação na USP — topa te ajudar aqui na constelação'}},
   vest:{nome:'Vou prestar vestibular',ic:'🎓',membros:'840',
     pergunta:'Qual foi a melhor dica de organização de estudos que te deram? 📚',
-    membros_av:[{i:'BM',g:'#ebea70'},{i:'RC',g:'#008ed4'},{i:'MA',g:'#00bdf2'},{i:'PA',g:'#8ec6b2'}],
-    ajuda:{n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',txt:'passou por 3 vestibulares e adora compartilhar cronograma'}},
+    membros_av:[{i:'BM',g:'#ebea70'},{i:'RC',g:'#934a7d'},{i:'PA',g:'#008ed4'},{i:'BL',g:'#8ec6b2'}],
+    ajuda:{n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#934a7d,#ee2d67)',txt:'passou por 3 vestibulares e adora compartilhar cronograma'}},
   praca:{nome:'Praça São Paulo',ic:'📍',membros:'3,4 mil',
     pergunta:'Bora marcar um encontro presencial da galera da praça? 🙌',
     membros_av:[{i:'SN',g:'#ee2d67'},{i:'JP',g:'#8ec6b2'},{i:'PA',g:'#008ed4'},{i:'LM',g:'#ebea70'}],
@@ -639,17 +653,17 @@ const constelacoes={
 
 /* mentors com limite de vagas */
 const mentors=[
-  {n:'Marina Alves',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',st:'sup',role:'Medicina · USP',
-   why:'Estudou em escola pública na Praça SP e sonhava com Medicina — igual você. Já viveu tudo o que vem pela frente.',
-   topics:['Vestibular de Med','Como estudar','Escola pública → USP'],slots:5,taken:5,
-   alt:'Camila'},
-  {n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#ee2d67,#008ed4)',st:'sup',role:'Medicina · USP',
-   why:'Passou no vestibular faz pouco tempo. Sabe exatamente como é o momento que você vive agora.',
-   topics:['Ansiedade antes da prova','Escola + cursinho','Escolher a faculdade'],slots:5,taken:2,
+  {n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',st:'sup',role:'Eng. da Computação · USP',
+   why:'Estudou em escola pública na Praça SP e amava matemática — igual você. Já viveu tudo o que vem pela frente até a USP.',
+   topics:['Vestibular de exatas','Como estudar programação','Escola pública → USP'],slots:5,taken:5,
+   alt:'Beatriz'},
+  {n:'Beatriz Lima',i:'BL',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',role:'Computação · estudou fora 🌍',
+   why:'Primeira da família na faculdade e conseguiu bolsa pra estudar fora. Mostra que dá pra ir muito longe.',
+   topics:['Estudar fora','Bolsas internacionais','Inglês e processo seletivo'],slots:5,taken:2,
    alt:null},
-  {n:'Dr. André Lima',i:'AL',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',role:'Médico · ex-ISMART',
-   why:'Já passou por vestibular, faculdade e carreira. Topa tirar dúvidas rápidas quando você precisar.',
-   topics:['Como é a rotina de médico','Bolsas','Medo de não ser capaz'],slots:5,taken:3,
+  {n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#934a7d,#ee2d67)',st:'sup',role:'Direito · PUC',
+   why:'Era tímido no 9º ano e hoje estagia em Direito. Ótimo pra quem ainda tá descobrindo qual carreira seguir.',
+   topics:['Carreira em Direito','Falar em público','Primeiro estágio'],slots:5,taken:3,
    alt:null}
 ];
 
@@ -847,13 +861,13 @@ function openMirror(){
   document.getElementById('modalContent').innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <span class="ai-tag"><span class="dot"></span> Alguém que começou igualzinho você</span><button class="cbtn" onclick="closeModal()">✕</button></div>
-    <div class="vs" style="margin:18px 0"><div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div><div style="font-weight:700;margin-top:8px">Você agora</div><div class="mut2" style="font-size:12px">1º EM · sonha com Med</div></div>
+    <div class="vs" style="margin:18px 0"><div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div><div style="font-weight:700;margin-top:8px">Você agora</div><div class="mut2" style="font-size:12px">1º EM · ama tecnologia</div></div>
       <div class="arrow">→</div>
-      <div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#00bdf2,#008ed4)">MA</div><div style="font-weight:700;margin-top:8px">A Marina hoje</div><div class="mut2" style="font-size:12px">Medicina · USP</div></div></div>
+      <div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#008ed4,#00bdf2)">PA</div><div style="font-weight:700;margin-top:8px">O Pedro hoje</div><div class="mut2" style="font-size:12px">Eng. Computação · USP</div></div></div>
     <div style="background:var(--card2);border-radius:14px;padding:16px;font-size:14px;line-height:1.7">
-      <b>O que vocês têm em comum:</b><br>• Escola pública em São Paulo<br>• Entraram no ISMART no Ensino Fundamental<br>• Mesma constelação: Ciências<br>• O sonho de cursar Medicina 🩺</div>
-    <p style="font-size:13.5px;color:var(--mut);margin:14px 0;line-height:1.55">A Marina começou <b style="color:var(--pri2)">bem onde você está</b>. Falar com ela é quase falar com o seu futuro. Que tal mandar um oi? 💜</p>
-    <button class="btn" style="width:100%" onclick="closeModal();toast('Oi enviado pra Marina 💜 Ela adora ajudar!')">Mandar um oi pra Marina</button>`;
+      <b>O que vocês têm em comum:</b><br>• Escola pública em São Paulo<br>• Entraram no ISMART no Ensino Fundamental<br>• Amam matemática e tecnologia<br>• O sonho da Engenharia da Computação 💻</div>
+    <p style="font-size:13.5px;color:var(--mut);margin:14px 0;line-height:1.55">O Pedro começou <b style="color:var(--pri2)">bem onde você está</b>. Falar com ele é quase falar com o seu futuro. Que tal mandar um oi? 💙</p>
+    <button class="btn" style="width:100%" onclick="closeModal();toast('Oi enviado pro Pedro 💙 Ele adora ajudar!')">Mandar um oi pro Pedro</button>`;
   document.getElementById('modalBg').classList.add('show');
 }
 function closeModal(){document.getElementById('modalBg').classList.remove('show')}
@@ -863,31 +877,65 @@ const universeNodes=[];
 function buildNodes(){
   universeNodes.length=0;
   const people=[
-    {n:'Você · 1º EM',st:'you',x:.5,y:.5,r:9},
-    {n:'Marina · Med USP',st:'sup',x:.66,y:.34,r:7},
-    {n:'João Pedro · dev',st:'alu',x:.78,y:.6,r:7},
-    {n:'Bianca · 3º EM',st:'em3',x:.34,y:.35,r:6},
-    {n:'Rafael · Direito',st:'sup',x:.3,y:.66,r:6},
-    {n:'Dr. André · médico',st:'alu',x:.6,y:.75,r:7},
-    {n:'Camila · Med USP',st:'sup',x:.72,y:.46,r:6},
-    {n:'Sofia · 2º EM',st:'em2',x:.44,y:.6,r:5},
-    {n:'Lucas · 8º EF',st:'ef8',x:.5,y:.28,r:5},
-    {n:'Ana · 9º EF',st:'ef9',x:.4,y:.5,r:5},
-    {n:'Pedro · Eng USP',st:'sup',x:.85,y:.4,r:6},
-    {n:'Julia · 1º EM',st:'em1',x:.2,y:.5,r:5},
-    {n:'Marcos · 8º EF',st:'ef8',x:.58,y:.6,r:4},
-    {n:'Bruna · advogada',st:'alu',x:.24,y:.78,r:6},
-    {n:'Thiago · professor',st:'alu',x:.86,y:.7,r:6}
+    {n:'Você · 1º EM',st:'you',car:'comp',praca:'SP',x:.5,y:.5,r:9},
+    {n:'Pedro · Eng. Computação USP',st:'sup',car:'comp',praca:'SP',x:.66,y:.34,r:7},
+    {n:'João Pedro · dev',st:'alu',car:'comp',praca:'SP',x:.78,y:.6,r:7},
+    {n:'Bianca · 3º EM',st:'em3',praca:'RJ',x:.34,y:.35,r:6},
+    {n:'Rafael · Direito PUC',st:'sup',car:'dir',praca:'BH',x:.3,y:.66,r:6},
+    {n:'Beatriz · estudou fora 🌍',st:'alu',car:'fora',praca:'SP',x:.6,y:.75,r:7},
+    {n:'Camila · Eng. Computação USP',st:'sup',car:'comp',praca:'SP',x:.72,y:.46,r:6},
+    {n:'Sofia · 2º EM',st:'em2',praca:'SP',x:.44,y:.6,r:5},
+    {n:'Lucas · 8º EF',st:'ef8',praca:'SP',x:.5,y:.28,r:5},
+    {n:'Ana · 9º EF',st:'ef9',praca:'SP',x:.4,y:.5,r:5},
+    {n:'Larissa · Eng. Computação USP',st:'sup',car:'comp',praca:'SP',x:.85,y:.4,r:6},
+    {n:'Julia · 1º EM',st:'em1',praca:'SP',x:.2,y:.5,r:5},
+    {n:'Marcos · 8º EF',st:'ef8',praca:'SP',x:.58,y:.6,r:4},
+    {n:'Bruna · advogada',st:'alu',car:'dir',praca:'BH',x:.24,y:.78,r:6},
+    {n:'Thiago · professor',st:'alu',praca:'SP',x:.86,y:.7,r:6}
   ];
   people.forEach(p=>universeNodes.push({...p,color:stage[p.st].color}));
 }
 const edges=[[0,1],[0,3],[0,7],[0,9],[1,6],[1,5],[3,7],[4,5],[6,10],[0,8],[8,9],[5,13],[10,14],[1,11],[7,12],[0,6]];
-let uCanvas,uCtx,uW,uH,tSel=-1;
+let uCanvas,uCtx,uW,uH,tSel=-1,mapFilter=null,pathMode=false;
+const pathIdx=[0,7,3,1,5];
+function nodeActive(p,i){
+  if(pathMode) return pathIdx.includes(i);
+  if(!mapFilter) return true;
+  if(p.st==='you') return true;
+  if(mapFilter==='sup') return p.st==='sup';
+  if(mapFilter==='SP') return p.praca==='SP';
+  return p.car===mapFilter;
+}
+function setFilter(key,btn){pathMode=false;mapFilter=key;document.querySelectorAll('.tfil').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('nodeCard').style.display='none';tSel=-1;paintUniverse();}
+function togglePath(btn){pathMode=!pathMode;mapFilter=null;document.querySelectorAll('.tfil').forEach(b=>b.classList.remove('active'));(pathMode?btn:document.getElementById('tfilAll')).classList.add('active');document.getElementById('nodeCard').style.display='none';tSel=-1;paintUniverse();}
 function drawUniverse(){uCanvas=document.getElementById('universe');if(!uCanvas)return;const r=uCanvas.getBoundingClientRect();uW=uCanvas.width=r.width;uH=uCanvas.height=r.height;uCtx=uCanvas.getContext('2d');if(!universeNodes.length)buildNodes();paintUniverse();}
 function paintUniverse(){
   uCtx.clearRect(0,0,uW,uH);
-  edges.forEach(([a,b])=>{const A=universeNodes[a],B=universeNodes[b];const gr=uCtx.createLinearGradient(A.x*uW,A.y*uH,B.x*uW,B.y*uH);gr.addColorStop(0,A.color+'55');gr.addColorStop(1,B.color+'55');uCtx.strokeStyle=gr;uCtx.lineWidth=1;uCtx.beginPath();uCtx.moveTo(A.x*uW,A.y*uH);uCtx.lineTo(B.x*uW,B.y*uH);uCtx.stroke();});
-  universeNodes.forEach((p,i)=>{const x=p.x*uW,y=p.y*uH,r=p.r*(i===tSel?1.5:1);uCtx.shadowBlur=i===tSel?26:14;uCtx.shadowColor=p.color;uCtx.fillStyle=p.color;uCtx.beginPath();uCtx.arc(x,y,r,0,7);uCtx.fill();uCtx.shadowBlur=0;if(p.st==='you'||i===tSel){uCtx.fillStyle='#fff';uCtx.font='600 11px Segoe UI';uCtx.textAlign='center';uCtx.fillText(p.n,x,y-r-7);}});
+  const filtering=mapFilter||pathMode;
+  edges.forEach(([a,b])=>{
+    const A=universeNodes[a],B=universeNodes[b];
+    let on=true;
+    if(pathMode) on=false;
+    else if(mapFilter) on=nodeActive(A,a)&&nodeActive(B,b);
+    const al=on?'55':'10';
+    const gr=uCtx.createLinearGradient(A.x*uW,A.y*uH,B.x*uW,B.y*uH);
+    gr.addColorStop(0,A.color+al);gr.addColorStop(1,B.color+al);
+    uCtx.strokeStyle=gr;uCtx.lineWidth=1;uCtx.beginPath();uCtx.moveTo(A.x*uW,A.y*uH);uCtx.lineTo(B.x*uW,B.y*uH);uCtx.stroke();
+  });
+  if(pathMode){
+    uCtx.strokeStyle='#00bdf2';uCtx.lineWidth=2.5;uCtx.shadowBlur=14;uCtx.shadowColor='#00bdf2';uCtx.beginPath();
+    pathIdx.forEach((idx,k)=>{const p=universeNodes[idx];const x=p.x*uW,y=p.y*uH;k?uCtx.lineTo(x,y):uCtx.moveTo(x,y);});
+    uCtx.stroke();uCtx.shadowBlur=0;
+  }
+  universeNodes.forEach((p,i)=>{
+    const active=nodeActive(p,i), x=p.x*uW,y=p.y*uH;
+    let r=p.r*(i===tSel?1.5:1);
+    if(filtering&&!active){uCtx.globalAlpha=.16;r=p.r*.7;}else{uCtx.globalAlpha=1;}
+    uCtx.shadowBlur=((active&&filtering)||i===tSel)?24:14;uCtx.shadowColor=p.color;uCtx.fillStyle=p.color;
+    uCtx.beginPath();uCtx.arc(x,y,r,0,7);uCtx.fill();uCtx.shadowBlur=0;
+    if(p.st==='you'||i===tSel||(filtering&&active)){uCtx.globalAlpha=1;uCtx.fillStyle='#fff';uCtx.font='600 11px Segoe UI';uCtx.textAlign='center';uCtx.fillText(p.n,x,y-r-8);}
+    uCtx.globalAlpha=1;
+  });
 }
 function universeClick(e){
   const rect=uCanvas.getBoundingClientRect();const mx=e.clientX-rect.left,my=e.clientY-rect.top;let hit=-1;
