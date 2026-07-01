@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teia Ismart</title>
+<style>
+  :root{
+    --bg:#001233; --bg2:#002561; --card:#052a5c; --card2:#0a376b;
+    --line:#1a4b85; --txt:#eaf4ff; --mut:#9db6d8; --mut2:#5f7aa8;
+    --pri:#008ed4; --pri2:#00bdf2; --acc:#00bdf2; --gold:#ebea70;
+    --green:#8ec6b2; --red:#f2665e; --pink:#ee2d67;
+    --roxo:#934a7d; --amarelo:#ebea70; --verde:#8ec6b2; --rosa:#ee2d67;
+    --grad:linear-gradient(135deg,#934a7d,#00bdf2);
+    --shadow:0 8px 30px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 700px at 80% -10%,#013a73 0%,transparent 60%),
+               radial-gradient(900px 600px at -10% 20%,#014a86 0%,transparent 55%),
+               var(--bg);
+    color:var(--txt); min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#123a6b;border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:50;background:rgba(0,18,45,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px;cursor:pointer}
+  .logo .teia-logo{filter:drop-shadow(0 0 8px rgba(0,142,212,.6));flex:none}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .search{flex:1;max-width:340px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 14px;color:var(--mut)}
+  .search input{background:none;border:none;outline:none;color:var(--txt);width:100%;font-size:14px}
+  nav.tabs{display:flex;gap:4px;margin-left:auto}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px;border-radius:12px;color:var(--mut);cursor:pointer;font-size:11px;font-weight:600;transition:.15s;border:none;background:none}
+  .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
+  .tab:hover{color:var(--txt);background:var(--card)}
+  .tab.active{color:var(--pri2)}
+  .tab.active svg{filter:drop-shadow(0 0 6px rgba(0,189,242,.8))}
+  .me-chip{display:flex;align-items:center;gap:8px;margin-left:8px;cursor:pointer}
+  .avatar{border-radius:50%;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+
+  main{max-width:1180px;margin:0 auto;padding:20px 18px 60px;position:relative;z-index:1}
+  .grid{display:grid;grid-template-columns:270px 1fr 300px;gap:20px;align-items:start}
+  .col-sticky{position:sticky;top:78px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .card.pad{padding:16px}
+  .muted{color:var(--mut)} .mut2{color:var(--mut2)}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .pill.ef{background:rgba(235,234,112,.12);color:var(--gold);border:1px solid rgba(235,234,112,.3)}
+  .pill.em{background:rgba(0,189,242,.12);color:var(--acc);border:1px solid rgba(0,189,242,.3)}
+  .pill.sup{background:rgba(147,74,125,.22);color:#c98bb4;border:1px solid rgba(147,74,125,.5)}
+  .pill.alu{background:rgba(142,198,178,.12);color:var(--green);border:1px solid rgba(142,198,178,.3)}
+  .btn{border:none;cursor:pointer;font-weight:700;border-radius:10px;padding:10px 16px;font-size:14px;background:var(--grad);color:#fff;transition:.15s;box-shadow:0 4px 14px rgba(0,142,212,.35)}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--pri)}
+  .btn.sm{padding:6px 12px;font-size:12.5px}
+
+  .ai-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--pri2);background:rgba(0,142,212,.12);border:1px solid rgba(0,142,212,.3);padding:4px 10px;border-radius:20px}
+  .ai-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--pri2);box-shadow:0 0 8px var(--pri2)}
+
+  /* left mini profile */
+  .mini-cover{height:60px;border-radius:16px 16px 0 0;background:var(--grad);position:relative;overflow:hidden}
+  .mini-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(60px 60px at 30% 120%,rgba(255,255,255,.4),transparent)}
+  .mini-body{padding:0 16px 16px;text-align:center;margin-top:-32px;position:relative;z-index:2}
+  .mini-body .avatar{margin:0 auto;border:3px solid var(--card)}
+  .fact{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;border-top:1px solid var(--line)}
+  .fact .ic{width:22px;text-align:center;font-size:15px}
+  .side-link{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;color:var(--txt);font-size:13.5px;font-weight:600;cursor:pointer}
+  .side-link:hover{background:var(--card2)}
+  .side-link .ic{width:22px;text-align:center;font-size:16px}
+  .side-link small{display:block;color:var(--mut);font-weight:400;font-size:11.5px}
+
+  /* mini journey stepper */
+  .track{display:flex;align-items:center;gap:0;margin-top:6px}
+  .track .st{flex:1;text-align:center;position:relative}
+  .track .st .dot{width:14px;height:14px;border-radius:50%;background:var(--card2);border:2px solid var(--line);margin:0 auto}
+  .track .st.done .dot{background:var(--pri2);border-color:var(--pri2)}
+  .track .st.now .dot{background:var(--pink);border-color:#fff;box-shadow:0 0 10px var(--pink);width:18px;height:18px}
+  .track .st::before{content:"";position:absolute;top:50%;left:-50%;width:100%;height:2px;background:var(--line);z-index:-1}
+  .track .st.done::before,.track .st.now::before{background:var(--pri2)}
+  .track .st:first-child::before{display:none}
+  .track .st .lb{font-size:9px;color:var(--mut);margin-top:4px}
+  .track .st.now .lb{color:var(--pink);font-weight:700}
+
+  /* composer */
+  .composer{display:flex;gap:12px;align-items:center}
+  .composer input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:30px;padding:12px 16px;color:var(--txt);font-size:14px;outline:none}
+  .composer input:focus{border-color:var(--pri)}
+  .composer-actions{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .cbtn{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;background:none;border:none}
+  .cbtn:hover{background:var(--card2);color:var(--txt)}
+
+  /* highlight rail (replaces stories) */
+  .rail-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px}
+  .rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+  .hl{flex:none;width:170px;border-radius:14px;overflow:hidden;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:.15s}
+  .hl:hover{border-color:var(--pri);transform:translateY(-2px)}
+  .hl .top{padding:26px 12px;text-align:center;font-size:30px}
+  .hl .bot{padding:10px 12px}
+  .hl .who{display:flex;align-items:center;gap:8px}
+  .hl .nm{font-weight:700;font-size:12.5px}
+  .hl .desc{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+
+  /* post */
+  .post{margin-top:16px;overflow:hidden}
+  .post-head{display:flex;gap:12px;padding:16px 16px 0}
+  .post-head .who{flex:1}
+  .post-head .name{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .post-head .sub{font-size:12px;color:var(--mut);margin-top:1px}
+  .post-body{padding:12px 16px 4px;font-size:14.5px;line-height:1.55}
+  .post-media{margin:8px 0 0;background:var(--card2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 16px;text-align:center;font-size:40px}
+  .post-media .cap{font-size:13px;color:var(--mut);margin-top:8px}
+  .post-stats{display:flex;justify-content:space-between;padding:10px 16px;color:var(--mut);font-size:12.5px}
+  .post-actions{display:flex;border-top:1px solid var(--line)}
+  .pa{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;color:var(--mut);font-weight:600;font-size:13.5px;cursor:pointer;background:none;border:none}
+  .pa:hover{background:var(--card2);color:var(--txt)}
+  .pa.on{color:var(--pri2)}
+  .pa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
+  .pa.on svg{fill:var(--pri2)}
+  .comments{padding:0 16px 14px;border-top:1px solid var(--line)}
+  .comment{display:flex;gap:10px;margin-top:12px}
+  .comment .bubble{background:var(--card2);border-radius:14px;padding:8px 12px;font-size:13px}
+  .comment .cn{font-weight:700;font-size:12.5px}
+  .cinput{display:flex;gap:10px;margin-top:12px}
+  .cinput input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:8px 14px;color:var(--txt);outline:none;font-size:13px}
+
+  /* help card (retention hook) */
+  .help-card{padding:18px;background:linear-gradient(135deg,rgba(142,198,178,.14),rgba(0,189,242,.08));border:1px solid rgba(142,198,178,.35)}
+
+  /* mirror card */
+  .mirror{padding:18px;background:linear-gradient(135deg,rgba(0,189,242,.12),rgba(0,142,212,.14));border:1px solid rgba(0,142,212,.35);position:relative;overflow:hidden}
+  .mirror .vs{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0}
+  .mirror .person{text-align:center;flex:1}
+  .mirror .arrow{font-size:26px;color:var(--pri2)}
+
+  /* right widgets */
+  .w-title{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;padding:14px 16px 6px;display:flex;align-items:center;gap:8px}
+  .sugg{display:flex;gap:11px;padding:11px 16px;align-items:flex-start}
+  .sugg .who{flex:1}
+  .sugg .name{font-weight:700;font-size:13.5px}
+  .sugg .rz{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+  .sugg .rz b{color:var(--pri2)}
+  .cap-bar{font-size:10.5px;color:var(--mut2);margin-top:5px}
+  .cap-bar .cb{height:5px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:3px}
+  .cap-bar .cb>i{display:block;height:100%;background:var(--green)}
+  .cap-bar.full .cb>i{background:var(--gold)}
+  .conn-btn{border:1px solid var(--pri);color:var(--pri2);background:none;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+  .conn-btn:hover{background:rgba(0,142,212,.12)}
+  .conn-btn.done{border-color:var(--green);color:var(--green)}
+
+  .why{padding:14px 16px}
+  .why .goal{background:var(--card2);border:1px dashed var(--pri);border-radius:12px;padding:12px;font-size:13px;margin-top:8px;line-height:1.5}
+
+  /* pages */
+  .page{display:none} .page.active{display:block}
+  .section-h{margin:4px 0}
+  .section-h h2{font-size:22px;font-weight:800}
+  .section-h p{color:var(--mut);font-size:13.5px;margin-top:4px}
+
+  /* profile */
+  .cover{height:150px;border-radius:18px;background:var(--grad);position:relative;overflow:hidden}
+  .prof-head{padding:0 24px 20px;margin-top:-52px;position:relative;z-index:2}
+  .prof-head .avatar{border:4px solid var(--card)}
+  /* big journey stepper */
+  .journey{display:flex;align-items:flex-start;gap:0;margin-top:8px;overflow-x:auto;padding-bottom:6px}
+  .jstep{flex:1;min-width:92px;text-align:center;position:relative;padding-top:26px}
+  .jstep::before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:3px;background:var(--line)}
+  .jstep:first-child::before{display:none}
+  .jstep.done::before,.jstep.now::before{background:var(--pri2)}
+  .jstep .d{position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--card2);border:2px solid var(--line)}
+  .jstep.done .d{background:var(--pri2);border-color:var(--pri2)}
+  .jstep.now .d{background:var(--pink);border-color:#fff;box-shadow:0 0 12px var(--pink);width:26px;height:26px;top:-3px}
+  .jstep .t{font-size:12px;font-weight:700}
+  .jstep.now .t{color:var(--pink)}
+  .jstep .s{font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.3}
+  .jstep.now .s{color:var(--pink)}
+
+  .timeline{position:relative;padding-left:28px;margin-top:8px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding:0 0 22px}
+  .tl-item::before{content:"";position:absolute;left:-28px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(0,142,212,.7);border:2px solid var(--card)}
+  .tl-item .yr{font-size:12px;color:var(--acc);font-weight:700}
+  .tl-item .tt{font-weight:700;margin-top:2px}
+  .tl-item .ds{font-size:13px;color:var(--mut);margin-top:3px;line-height:1.5}
+  .badges{display:flex;flex-wrap:wrap;gap:12px}
+  .badge{width:96px;text-align:center;font-size:11px;color:var(--mut)}
+  .badge .ic{width:56px;height:56px;margin:0 auto 6px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--card2);border:1px solid var(--line)}
+  .badge.got .ic{background:linear-gradient(135deg,rgba(235,234,112,.25),rgba(0,142,212,.2));border-color:var(--gold)}
+  .badge.got{color:var(--txt);font-weight:600}
+
+  /* map */
+  #universe{width:100%;height:560px;border-radius:18px;background:radial-gradient(700px 500px at 50% 40%,#052a5c,#001233);display:block;cursor:pointer}
+  .map-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mut)}
+  .map-legend b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .node-card{position:absolute;background:var(--card);border:1px solid var(--pri);border-radius:14px;padding:14px;width:230px;box-shadow:var(--shadow);z-index:5}
+
+  .mentor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+  .mentor{padding:18px}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--pri);color:var(--txt);padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);z-index:200;opacity:0;transition:.25s;font-size:14px;font-weight:600;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,15,40,.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{max-width:520px;width:100%;max-height:88vh;overflow:auto;animation:pop .25s}
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* oportunidades */
+  .opp{display:flex;gap:11px;padding:11px 16px;align-items:flex-start}
+  .opp .oi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--card2);border:1px solid var(--line);flex:none}
+  .opp .ot{font-weight:700;font-size:13px;line-height:1.3}
+  .opp .orz{font-size:11.5px;color:var(--pri2);margin-top:3px;line-height:1.35}
+  .opp-cta{margin-top:6px;font-size:11.5px;font-weight:700;color:var(--acc);cursor:pointer}
+  .opp-cta:hover{text-decoration:underline}
+
+  /* afinidade / por que combinamos */
+  .why-link{font-size:11px;font-weight:700;color:var(--acc);cursor:pointer;margin-top:5px;display:inline-block}
+  .why-link:hover{text-decoration:underline}
+  .fio-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .fio{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .fio .fic{font-size:18px}
+  .fio .ft{font-size:13px}
+
+  /* constelação viva */
+  .quest{background:var(--card2);border:1px dashed var(--pri);border-radius:12px;padding:14px;font-size:14px;line-height:1.5;margin-top:8px}
+  .helper{display:flex;gap:11px;align-items:center;background:linear-gradient(135deg,rgba(142,198,178,.12),transparent);border:1px solid rgba(142,198,178,.3);border-radius:12px;padding:12px;margin-top:12px}
+
+  .coord-link{text-align:center;font-size:11px;color:var(--mut2);padding:14px;cursor:pointer}
+  .coord-link:hover{color:var(--mut)}
+
+  @media(max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .col-left,.col-right{display:none}
+    nav.tabs .tab span{display:none}
+    .search{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('feed')">
+      <svg class="teia-logo" width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#008ed4"/><stop offset="1" stop-color="#00bdf2"/></linearGradient></defs>
+        <g stroke="url(#tg)" stroke-width="1.1" opacity=".85">
+          <line x1="16" y1="16" x2="16" y2="4"/><line x1="16" y1="16" x2="27" y2="10"/>
+          <line x1="16" y1="16" x2="26" y2="24"/><line x1="16" y1="16" x2="7" y2="25"/>
+          <line x1="16" y1="16" x2="5" y2="10"/>
+          <line x1="16" y1="4" x2="27" y2="10"/><line x1="27" y1="10" x2="26" y2="24"/>
+          <line x1="26" y1="24" x2="7" y2="25"/><line x1="7" y1="25" x2="5" y2="10"/><line x1="5" y1="10" x2="16" y2="4"/>
+        </g>
+        <g fill="#00bdf2"><circle cx="16" cy="4" r="1.8"/><circle cx="27" cy="10" r="1.8"/><circle cx="26" cy="24" r="1.8"/><circle cx="7" cy="25" r="1.8"/><circle cx="5" cy="10" r="1.8"/></g>
+        <circle cx="16" cy="16" r="3.4" fill="#00bdf2"/>
+      </svg>
+      <span>Teia&nbsp;Ismart</span></div>
+    <div class="search">
+      <svg width="16" height="16" fill="none" stroke="#9db6d8" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input placeholder="Buscar pessoas, cursos, praças…">
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="me-chip" onclick="go('profile')">
+      <div class="avatar" style="width:34px;height:34px;font-size:13px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= FEED ================= -->
+  <section class="page active" id="page-feed">
+    <div class="grid">
+
+      <!-- LEFT: quem sou eu + para onde vou -->
+      <aside class="col-left col-sticky">
+        <div class="card">
+          <div class="mini-cover"></div>
+          <div class="mini-body">
+            <div class="avatar" style="width:64px;height:64px;font-size:22px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
+            <div style="font-weight:800;font-size:16px;margin-top:8px">Tais Santos</div>
+            <div class="muted" style="font-size:12.5px">Você está no <b style="color:var(--pink)">1º ano do EM</b></div>
+
+            <div class="track" style="margin-top:14px" title="Sua jornada no ISMART">
+              <div class="st done"><div class="dot"></div><div class="lb">8EF</div></div>
+              <div class="st done"><div class="dot"></div><div class="lb">9EF</div></div>
+              <div class="st now"><div class="dot"></div><div class="lb">1EM</div></div>
+              <div class="st"><div class="dot"></div><div class="lb">2EM</div></div>
+              <div class="st"><div class="dot"></div><div class="lb">3EM</div></div>
+              <div class="st"><div class="dot"></div><div class="lb">Facul</div></div>
+            </div>
+            <div class="mut2" style="font-size:11px;margin-top:8px">👆 essa é a sua jornada. Toque em “Meu Perfil” pra ver tudo.</div>
+          </div>
+          <div style="padding:2px 10px 12px">
+            <div class="fact"><span class="ic">📍</span> Praça São Paulo</div>
+            <div class="fact"><span class="ic">🎯</span> Sonho: cursar Medicina</div>
+            <div class="fact"><span class="ic">💛</span> Você já ajudou <b>7 pessoas</b> aqui</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;padding:8px">
+          <div class="side-link" onclick="go('map')"><span class="ic">🌐</span><div>Ver a comunidade<small>Quem já passou pelo ISMART</small></div></div>
+          <div class="side-link" onclick="go('mentors')"><span class="ic">🧭</span><div>Achar alguém pra conversar<small>Pessoas que já viveram o que você vive</small></div></div>
+          <div class="side-link" onclick="openMirror()"><span class="ic">✨</span><div>Alguém como você<small>Veja quem começou igualzinho</small></div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px;padding:8px">
+          <div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;padding:8px">Suas constelações ✦</div>
+          <div class="side-link" onclick="openConstelacao('med')"><span class="ic">🩺</span><div>Quero ser Médico(a)<small>constelação · 1,2 mil pessoas</small></div></div>
+          <div class="side-link" onclick="openConstelacao('vest')"><span class="ic">🎓</span><div>Vou prestar vestibular<small>constelação · 840 pessoas</small></div></div>
+          <div class="side-link" onclick="openConstelacao('praca')"><span class="ic">📍</span><div>Praça São Paulo<small>constelação · 3,4 mil pessoas</small></div></div>
+        </div>
+
+        <div class="coord-link" onclick="go('impact')">🔒 Visão coordenação (impacto nas metas)</div>
+      </aside>
+
+      <!-- CENTER -->
+      <div class="col-center">
+
+        <!-- composer -->
+        <div class="card pad">
+          <div class="composer">
+            <div class="avatar" style="width:44px;height:44px;font-size:16px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
+            <input placeholder="O que rolou de bom? Uma dúvida? Conta pra galera…" onclick="openCompose()">
+          </div>
+          <div class="composer-actions">
+            <button class="cbtn" onclick="openCompose()">🏆 Uma conquista</button>
+            <button class="cbtn" onclick="openCompose()">❓ Uma dúvida</button>
+            <button class="cbtn" onclick="openCompose()">💡 Um aprendizado</button>
+          </div>
+        </div>
+
+        <!-- HOOK: alguém precisa de você -->
+        <div class="card help-card post">
+          <span class="ai-tag" style="border-color:rgba(142,198,178,.4);background:rgba(142,198,178,.12);color:var(--green)"><span class="dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span> Alguém precisa de você</span>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+            <div class="avatar" style="width:46px;height:46px;font-size:15px;background:linear-gradient(135deg,#ebea70,#ee2d67)">LM</div>
+            <div><div style="font-weight:700">Lucas, 8º ano <span class="pill ef">8º EF</span></div><div class="muted" style="font-size:12.5px">Praça São Paulo · entrou faz 2 meses</div></div>
+          </div>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">“Tô com medo de não dar conta do ISMART e da escola ao mesmo tempo 😥 alguém que já passou por isso pode me dar uma dica?”</p>
+          <p class="mut2" style="font-size:12px;margin-top:8px">Você já passou por isso no 8º ano. Sua resposta pode mudar a semana dele. 💛</p>
+          <button class="btn" style="width:100%;margin-top:10px" onclick="toast('Que bom! O Lucas vai receber sua mensagem 💛')">Responder o Lucas</button>
+        </div>
+
+        <!-- MIRROR -->
+        <div class="card mirror post">
+          <span class="ai-tag"><span class="dot"></span> Alguém que começou igualzinho você</span>
+          <p style="margin-top:12px;font-size:14.5px;line-height:1.55">A <b>Marina</b> também estudava em escola pública na Praça SP e sonhava com Medicina — exatamente como você. Hoje ela está na <b>USP</b>. Dá pra chegar lá. 💜</p>
+          <div class="vs">
+            <div class="person"><div class="avatar" style="width:52px;height:52px;font-size:17px;margin:0 auto;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div><div style="font-size:12px;margin-top:6px">Você agora</div><div class="mut2" style="font-size:11px">1º EM</div></div>
+            <div class="arrow">→</div>
+            <div class="person"><div class="avatar" style="width:52px;height:52px;font-size:17px;margin:0 auto;background:linear-gradient(135deg,#00bdf2,#008ed4)">MA</div><div style="font-size:12px;margin-top:6px">A Marina hoje</div><div class="mut2" style="font-size:11px">Medicina USP</div></div>
+          </div>
+          <button class="btn" style="width:100%" onclick="openMirror()">Ver a história dela</button>
+        </div>
+
+        <!-- highlight rail (replaces stories) -->
+        <div class="card pad">
+          <div class="rail-head"><b>✨ Trajetórias em destaque</b><span class="mut2" style="font-size:11.5px">escolhidas pra você</span></div>
+          <div class="rail" id="rail"></div>
+        </div>
+
+        <!-- posts -->
+        <div id="feed"></div>
+      </div>
+
+      <!-- RIGHT -->
+      <aside class="col-right col-sticky">
+        <div class="card">
+          <div class="w-title">🤝 Pessoas pra você conhecer</div>
+          <div style="padding:0 16px 6px" class="mut2" style="font-size:11.5px">Gente que já viveu o que você vive agora.</div>
+          <div id="suggestions"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="w-title">🧭 Quem pode te ajudar</div>
+          <div id="mentorsMini"></div>
+          <div style="padding:4px 16px 14px"><button class="btn ghost sm" style="width:100%" onclick="go('mentors')">Ver todos</button></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="w-title">🎯 Oportunidades pra você</div>
+          <div style="padding:0 16px 6px" class="mut2">Escolhidas pelo seu momento e seus sonhos.</div>
+          <div id="opps"></div>
+        </div>
+
+        <div class="card why" style="margin-top:16px">
+          <span class="ai-tag"><span class="dot"></span> No seu momento</span>
+          <div class="goal">🎯 Você está no 1º EM — o começo do Ensino Médio, um ótimo momento pra conhecer quem já trilhou o caminho da Medicina. Sem pressa.<br><span class="mut2" style="font-size:11.5px">A gente só aparece quando pode ajudar de verdade.</span></div>
+          <button class="btn sm" style="width:100%;margin-top:10px" onclick="go('mentors')">Quero conversar</button>
+        </div>
+
+        <div class="card pad" style="margin-top:16px;background:linear-gradient(135deg,rgba(235,234,112,.08),transparent)">
+          <div style="font-size:13px;line-height:1.6;color:var(--mut)">🌱 <b style="color:var(--txt)">A gente não quer te prender aqui.</b><br>Nada de ficar horas rolando a tela. A Teia Ismart aparece nos momentos que importam — e some quando você não precisa.</div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section class="page" id="page-profile">
+    <div class="card" style="overflow:hidden">
+      <div class="cover"></div>
+      <div class="prof-head">
+        <div style="display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap">
+          <div class="avatar" style="width:104px;height:104px;font-size:36px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
+          <div style="flex:1;padding-bottom:6px">
+            <div style="font-size:24px;font-weight:800">Tais Santos</div>
+            <div class="muted" style="margin-top:4px">Praça São Paulo · entrou em 2024 · sonha com Medicina 🩺</div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+              <span class="pill em">1º ano do Ensino Médio</span>
+              <span class="pill alu">💛 já ajudou 7 pessoas</span>
+            </div>
+          </div>
+          <button class="btn ghost sm" onclick="toast('Prontinho! Seu cartão “Eu sou ISMART” foi gerado 📸')">📸 Gerar meu cartão “Eu sou ISMART”</button>
+        </div>
+      </div>
+
+      <!-- BIG JOURNEY STEPPER -->
+      <div style="padding:0 24px 22px">
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">🛣️ Sua jornada no ISMART — você está aqui:</div>
+        <div class="journey">
+          <div class="jstep done"><div class="d"></div><div class="t">8º EF</div><div class="s">Comecei aqui</div></div>
+          <div class="jstep done"><div class="d"></div><div class="t">9º EF</div><div class="s">Primeiros amigos</div></div>
+          <div class="jstep now"><div class="d"></div><div class="t">1º EM</div><div class="s">Você está aqui ✦</div></div>
+          <div class="jstep"><div class="d"></div><div class="t">2º EM</div><div class="s">Escolha do curso</div></div>
+          <div class="jstep"><div class="d"></div><div class="t">3º EM</div><div class="s">Vestibular</div></div>
+          <div class="jstep"><div class="d"></div><div class="t">Ensino Superior</div><div class="s">Seu sonho 🎓</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 320px;margin-top:20px">
+      <div>
+        <div class="card pad">
+          <h3 style="font-size:17px;margin-bottom:14px">📖 Minha história até aqui</h3>
+          <div class="timeline">
+            <div class="tl-item"><div class="yr">2024 · 8º EF</div><div class="tt">Entrei no ISMART 🎉</div><div class="ds">Primeiro dia na Praça SP. Gravei um vídeo pra mim mesma pra assistir no dia da aprovação.</div></div>
+            <div class="tl-item"><div class="yr">2025 · 9º EF</div><div class="tt">Fiz meus primeiros amigos</div><div class="ds">Conheci gente da minha constelação de Ciências. Não me senti mais sozinha.</div></div>
+            <div class="tl-item"><div class="yr">2026 · 1º EM</div><div class="tt">Cheguei no Ensino Médio e comecei a ajudar quem chegou agora 💛</div><div class="ds">Você está aqui. Já respondo dúvidas de quem tá começando, igual me ajudaram.</div></div>
+            <div class="tl-item"><div class="yr">próximo →</div><div class="tt" style="color:var(--pri2)">Escolher o curso, vestibular e faculdade 🎓</div><div class="ds">No dia da aprovação, seu vídeo de 2024 aparece de volta pra você.</div></div>
+          </div>
+        </div>
+
+        <div class="card pad" style="margin-top:16px">
+          <h3 style="font-size:17px;margin-bottom:6px">🏅 Suas conquistas</h3>
+          <p class="mut2" style="font-size:12px;margin-bottom:14px">São só suas — ninguém compara com ninguém aqui.</p>
+          <div class="badges">
+            <div class="badge got"><div class="ic">🌟</div>Primeiros amigos</div>
+            <div class="badge got"><div class="ic">🎬</div>Primeira história</div>
+            <div class="badge got"><div class="ic">🤝</div>Falei com um mentor</div>
+            <div class="badge got"><div class="ic">💛</div>Ajudei alguém</div>
+            <div class="badge"><div class="ic">🎓</div>Aprovação</div>
+            <div class="badge"><div class="ic">🩺</div>Curso dos sonhos</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card pad">
+          <h3 style="font-size:15px">🎁 Seu ano no ISMART</h3>
+          <p class="mut2" style="font-size:12px;margin-top:4px">Um resumo carinhoso do que você viveu.</p>
+          <div style="margin-top:12px;display:grid;gap:10px">
+            <div style="display:flex;justify-content:space-between"><span class="muted">Histórias que te inspiraram</span><b>142</b></div>
+            <div style="display:flex;justify-content:space-between"><span class="muted">Pessoas que você conheceu</span><b>38</b></div>
+            <div style="display:flex;justify-content:space-between"><span class="muted">Gente que você ajudou</span><b style="color:var(--green)">7</b></div>
+          </div>
+          <button class="btn sm" style="width:100%;margin-top:14px" onclick="toast('Seu resumo do ano ficou lindo! ✨')">Ver meu resumo do ano</button>
+        </div>
+
+        <div class="card pad" style="margin-top:16px">
+          <h3 style="font-size:15px">🫂 Sua turma de sempre</h3>
+          <p class="muted" style="font-size:12.5px;margin-top:6px">7 pessoas com uma história parecida com a sua. Quando você precisar, elas estão por perto.</p>
+          <div style="display:flex;margin-top:12px">
+            <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#008ed4;border:2px solid var(--card)">MA</div>
+            <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#00bdf2;margin-left:-8px;border:2px solid var(--card)">JP</div>
+            <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#8ec6b2;margin-left:-8px;border:2px solid var(--card)">LR</div>
+            <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#ebea70;margin-left:-8px;border:2px solid var(--card);color:#000">+4</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= MAP / COMUNIDADE ================= -->
+  <section class="page" id="page-map">
+    <div class="section-h"><h2>🕸️ A Teia Ismart</h2><p>Cada pontinho é uma pessoa que passou pelo ISMART, igual você — e os fios são as conexões reais entre vocês. Toque em um pra conhecer.</p></div>
+    <div class="card" style="padding:8px;position:relative;margin-top:12px">
+      <canvas id="universe"></canvas>
+      <div id="nodeCard"></div>
+    </div>
+    <div class="map-legend">
+      <span><b style="background:#ebea70"></b>Ensino Fundamental (8º e 9º)</span>
+      <span><b style="background:#00bdf2"></b>Ensino Médio (1º, 2º, 3º)</span>
+      <span><b style="background:#008ed4"></b>Ensino Superior</span>
+      <span><b style="background:#8ec6b2"></b>Já formados (Alumni)</span>
+      <span><b style="background:#ee2d67"></b>Você</span>
+    </div>
+  </section>
+
+  <!-- ================= MENTORS ================= -->
+  <section class="page" id="page-mentors">
+    <div class="section-h"><h2>🧭 Gente que já viveu o que você vive</h2><p>A gente escolheu essas pessoas porque a história delas é bem parecida com a sua. Cada uma conversa com até 5 alunos por vez, pra dar atenção de verdade.</p></div>
+    <div class="mentor-grid" id="mentorGrid"></div>
+  </section>
+
+  <!-- ================= IMPACT (coordenação) ================= -->
+  <section class="page" id="page-impact">
+    <div class="section-h" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h2>📊 Visão coordenação — impacto nas metas</h2><p>Esta tela é pra equipe ISMART / jurados. O aluno não vê isso.</p></div>
+      <button class="btn ghost sm" onclick="go('feed')">← Voltar pra visão do aluno</button>
+    </div>
+
+    <div class="card pad" style="margin-top:14px;background:linear-gradient(135deg,rgba(0,142,212,.16),rgba(0,189,242,.08))">
+      <span class="ai-tag"><span class="dot"></span> Métrica-estrela</span>
+      <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:12px">
+        <div style="font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">818 → 3.000</div>
+        <div class="muted" style="font-size:14px">formados no Ensino Superior (Alumni)<br><b style="color:var(--acc)">2026 → 2035</b></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--mut);margin-top:10px;line-height:1.55">A Teia Ismart ataca o gargalo entre <b style="color:var(--txt)">entrar e se formar</b>: pertencimento e permanência. Menos evasão hoje = mais Alumni formados amanhã = mais gente pra dar <i>give back</i> e alimentar a rede.</p>
+    </div>
+
+    <div class="card pad" style="margin-top:20px;background:linear-gradient(135deg,rgba(235,234,112,.1),rgba(0,142,212,.08));border-color:rgba(235,234,112,.3)">
+      <span class="ai-tag" style="border-color:rgba(235,234,112,.4);background:rgba(235,234,112,.12);color:var(--gold)"><span class="dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></span> Nosso posicionamento (leia antes de tudo)</span>
+      <p style="font-size:14px;line-height:1.6;margin-top:12px"><b>A gente não compete por tempo de tela.</b> Não brigamos com TikTok e Instagram pela atenção do aluno — esse jogo a gente perde. A Teia Ismart é de <b>baixa frequência e alto valor</b>: aparece nos momentos que importam (dúvida de vestibular, escolha de curso, desânimo) e resolve. Sucesso não é o aluno ficar horas aqui — é ele sair da tela com uma conversa real, uma decisão tomada, um caminho mais claro.</p>
+      <p class="mut2" style="font-size:12px;margin-top:8px">Métrica que NÃO perseguimos: tempo de tela / uso diário. Métrica que perseguimos: permanência no ISMART e matrícula no Ensino Superior.</p>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3 style="font-size:17px;padding:16px 16px 4px">🔗 Funcionalidade → meta que ela move</h3>
+      <div style="padding:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6"><b style="color:var(--pri2)">Alguém precisa de você / Alguém como você</b><br>O aluno se sente útil e enxerga seu futuro num ex-aluno real. <b>Move: pertencimento, permanência e matrícula no Ensino Superior (72% / 62%).</b></div>
+      <div style="padding:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6"><b style="color:var(--pri2)">Mentorias com limite de vagas</b><br>Ex-alunos guiam a escolha de curso; o limite garante atenção real e distribui o cuidado. <b>Move: matrícula em carreiras recomendadas (63% → 90%) e empregabilidade (76,5%).</b></div>
+      <div style="padding:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6"><b style="color:var(--pri2)">Radar de desânimo (IA, invisível pro aluno)</b><br>Percebe quedas de uso e avisa a coordenação com carinho, sem expor ninguém. <b>Move: redução de evasão.</b></div>
+      <div style="padding:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6"><b style="color:var(--pri2)">Give back dos Alumni</b><br>Quem se forma volta pra ajudar. <b>Move: o ciclo 818 → 3.000 Alumni e give back.</b></div>
+    </div>
+
+    <div class="card pad" style="margin-top:20px">
+      <h3 style="font-size:17px">🚀 A tese em 5 passos</h3>
+      <p style="margin-top:10px;line-height:1.9;font-size:14px">
+        1. O aluno <b>se sente parte</b> e enxerga o próprio futuro na rede.<br>
+        2. Ele <b>volta com frequência</b> porque tem gente precisando dele e histórias novas pra ele.<br>
+        3. Ele <b>permanece</b> e se matricula no Ensino Superior numa carreira recomendada.<br>
+        4. Ele se <b>forma como Alumni</b> e entra no mercado.<br>
+        5. Ele <b>volta pra ajudar</b> — e cada Alumni deixa a rede mais forte pra todo mundo. 🔁</p>
+      <p class="mut2" style="font-size:11.5px;margin-top:12px">Fonte das metas: apresentação ISMART — Metas Globais 2026 e Ambição ISMART 2035.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="card modal pad" id="modalContent"></div>
+</div>
+
+<script>
+/* ============ STAGES (por série) ============ */
+const stage={
+  ef8:{label:'8º EF',cls:'ef',color:'#ebea70'},
+  ef9:{label:'9º EF',cls:'ef',color:'#ebea70'},
+  em1:{label:'1º EM',cls:'em',color:'#00bdf2'},
+  em2:{label:'2º EM',cls:'em',color:'#00bdf2'},
+  em3:{label:'3º EM',cls:'em',color:'#00bdf2'},
+  sup:{label:'Ensino Superior',cls:'sup',color:'#934a7d'},
+  alu:{label:'Já formado',cls:'alu',color:'#8ec6b2'},
+  you:{label:'Você',cls:'em',color:'#ee2d67'}
+};
+function av(init,grad){return `<div class="avatar" style="width:44px;height:44px;font-size:15px;background:${grad}">${init}</div>`}
+
+/* ============ DATA ============ */
+const highlights=[
+  {n:'Marina',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',ic:'🩺',d:'De escola pública na Praça SP → Medicina na USP'},
+  {n:'João Pedro',i:'JP',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',ic:'💻',d:'Errou em 3 seletivos e hoje é dev. “A queda faz parte.”'},
+  {n:'Rafael',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',ic:'⚖️',d:'Era tímido no 9º ano. Hoje faz Direito e estagia.'},
+  {n:'Bruna',i:'BR',g:'linear-gradient(135deg,#ebea70,#ee2d67)',ic:'👩‍💼',d:'Primeira da família na faculdade. Hoje é advogada.'},
+  {n:'Thiago',i:'TG',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',ic:'🔭',d:'Amava física no EM. Virou professor e pesquisador.'}
+];
+
+const posts=[
+  {n:'Marina Alves',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',st:'sup',sub:'Medicina · USP · Praça SP',
+   ai:'Ela começou parecido com você',
+   body:'Passei em Medicina na USP! 🩺 Há uns anos eu era igualzinha a quem tá lendo isso: escola pública, com medo de não dar conta. Deu certo. Se você tá no EM sonhando com Med, me chama que eu respondo tudo 💜',
+   media:{ic:'🎓',cap:'Aprovada em Medicina · USP'},likes:342,cmts:[
+     {n:'Tais Santos',t:'Marina, eu tô no 1º EM querendo Med! Posso te chamar?'},
+     {n:'Lucas M.',t:'Que orgulho 💜'}]},
+
+  {n:'João Pedro',i:'JP',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',sub:'Programador · ex-ISMART · Praça SP',
+   ai:'Da mesma praça que você',
+   body:'Bora falar de fracasso? 🙃 Não passei em 3 seletivos antes do meu primeiro emprego. Achei que era o fim. Não era. Se você levou um não essa semana, respira: faz parte do caminho. Tô aqui se quiser conversar.',
+   media:{ic:'▶️',cap:'História em vídeo · 1 min'},likes:520,cmts:[
+     {n:'Bianca M.',t:'Precisava ouvir isso hoje. Obrigada 🙏'}]},
+
+  {n:'Bianca Mendes',i:'BM',g:'linear-gradient(135deg,#ee2d67,#ebea70)',st:'em3',sub:'3º EM · Praça RJ',
+   ai:'Da sua constelação: Vou prestar vestibular',
+   body:'Gente, como vocês organizam os estudos pra mais de um vestibular? 😅 Tô me perdendo. Toda dica é bem-vinda, principalmente de quem já passou por isso!',
+   media:null,likes:88,cmts:[
+     {n:'Marina Alves',t:'Faço um plano por semana, não por dia. Muda tudo. Te mando o meu!'}]},
+
+  {n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',st:'sup',sub:'Direito · Praça BH',
+   ai:'Passou pela mesma dúvida que você',
+   body:'Primeira audiência simulada no estágio 🎉 Quem me viu tímido no 9º ano não acreditaria. Se você tem vergonha de falar em público, saca só: dá pra mudar. Um passo de cada vez.',
+   media:{ic:'⚖️',cap:'Primeiro estágio em Direito'},likes:204,cmts:[]}
+];
+
+const suggestions=[
+  {n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#00bdf2,#008ed4)',sc:'#00bdf2',rz:'<b>Medicina · USP</b> — veio da mesma escola pública que você',
+   fios:[{ic:'🏫',t:'Estudou em escola pública, igual você'},{ic:'📍',t:'Também é da Praça São Paulo'},{ic:'🩺',t:'Sonhava com Medicina — e passou'},{ic:'😰',t:'Também tinha medo de não dar conta'}]},
+  {n:'Sofia Nunes',i:'SN',g:'linear-gradient(135deg,#ee2d67,#008ed4)',sc:'#ee2d67',rz:'<b>2º EM · Praça SP</b> — mesma constelação, mesmo sonho',
+   fios:[{ic:'📍',t:'Mesma praça: São Paulo'},{ic:'✦',t:'Mesma constelação: Ciências'},{ic:'🩺',t:'Também quer cursar Medicina'},{ic:'📚',t:'Está a 1 ano à sua frente no EM'}]},
+  {n:'Pedro Alves',i:'PA',g:'linear-gradient(135deg,#008ed4,#00bdf2)',sc:'#008ed4',rz:'<b>Engenharia · USP</b> — também amava matemática',
+   fios:[{ic:'🔢',t:'Também amava matemática no EM'},{ic:'🏅',t:'Foi medalhista de olimpíada, como você'},{ic:'📍',t:'Da Praça São Paulo'},{ic:'🎓',t:'Mostra que dá pra chegar na USP'}]}
+];
+
+const oportunidades=[
+  {ic:'🏅',t:'Olimpíada Brasileira de Matemática (OBMEP)',rz:'Você já foi medalhista — essa é a sua cara',cta:'Quero participar'},
+  {ic:'💛',t:'Imersão “Um dia na Medicina” · USP',rz:'Combina com seu sonho de cursar Medicina',cta:'Ver detalhes'},
+  {ic:'📍',t:'Encontro de Ciências · Praça São Paulo',rz:'Pertinho de você, sábado que vem',cta:'Confirmar presença'}
+];
+
+const constelacoes={
+  med:{nome:'Quero ser Médico(a)',ic:'🩺',membros:'1,2 mil',
+    pergunta:'Como vocês lidam com o nervosismo antes das provas grandes? 😅',
+    membros_av:[{i:'MA',g:'#00bdf2'},{i:'CF',g:'#008ed4'},{i:'AL',g:'#8ec6b2'},{i:'SN',g:'#ee2d67'}],
+    ajuda:{n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#00bdf2,#008ed4)',txt:'passou em Medicina na USP — topa te ajudar aqui na constelação'}},
+  vest:{nome:'Vou prestar vestibular',ic:'🎓',membros:'840',
+    pergunta:'Qual foi a melhor dica de organização de estudos que te deram? 📚',
+    membros_av:[{i:'BM',g:'#ebea70'},{i:'RC',g:'#008ed4'},{i:'MA',g:'#00bdf2'},{i:'PA',g:'#8ec6b2'}],
+    ajuda:{n:'Rafael Costa',i:'RC',g:'linear-gradient(135deg,#008ed4,#ee2d67)',txt:'passou por 3 vestibulares e adora compartilhar cronograma'}},
+  praca:{nome:'Praça São Paulo',ic:'📍',membros:'3,4 mil',
+    pergunta:'Bora marcar um encontro presencial da galera da praça? 🙌',
+    membros_av:[{i:'SN',g:'#ee2d67'},{i:'JP',g:'#8ec6b2'},{i:'PA',g:'#008ed4'},{i:'LM',g:'#ebea70'}],
+    ajuda:{n:'João Pedro',i:'JP',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',txt:'é alumni da mesma praça e ajuda quem tá começando'}}
+};
+
+/* mentors com limite de vagas */
+const mentors=[
+  {n:'Marina Alves',i:'MA',g:'linear-gradient(135deg,#00bdf2,#008ed4)',st:'sup',role:'Medicina · USP',
+   why:'Estudou em escola pública na Praça SP e sonhava com Medicina — igual você. Já viveu tudo o que vem pela frente.',
+   topics:['Vestibular de Med','Como estudar','Escola pública → USP'],slots:5,taken:5,
+   alt:'Camila'},
+  {n:'Camila Freitas',i:'CF',g:'linear-gradient(135deg,#ee2d67,#008ed4)',st:'sup',role:'Medicina · USP',
+   why:'Passou no vestibular faz pouco tempo. Sabe exatamente como é o momento que você vive agora.',
+   topics:['Ansiedade antes da prova','Escola + cursinho','Escolher a faculdade'],slots:5,taken:2,
+   alt:null},
+  {n:'Dr. André Lima',i:'AL',g:'linear-gradient(135deg,#8ec6b2,#00bdf2)',st:'alu',role:'Médico · ex-ISMART',
+   why:'Já passou por vestibular, faculdade e carreira. Topa tirar dúvidas rápidas quando você precisar.',
+   topics:['Como é a rotina de médico','Bolsas','Medo de não ser capaz'],slots:5,taken:3,
+   alt:null}
+];
+
+/* ============ NAV ============ */
+const tabsDef=[
+  {id:'feed',label:'Início',icon:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'},
+  {id:'map',label:'A Teia',icon:'<circle cx="12" cy="12" r="2.2"/><circle cx="5" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/><path d="M12 12L5 5M12 12l7-7M12 12l-7 7M12 12l7 7"/>'},
+  {id:'mentors',label:'Conversar',icon:'<path d="M21 11.5a8.4 8.4 0 01-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1121 11.5z"/>'},
+  {id:'profile',label:'Meu Perfil',icon:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'}
+];
+function renderTabs(active){
+  document.getElementById('tabs').innerHTML=tabsDef.map(t=>
+    `<button class="tab ${t.id===active?'active':''}" onclick="go('${t.id}')">
+      <svg viewBox="0 0 24 24">${t.icon}</svg><span>${t.label}</span></button>`).join('');
+}
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  renderTabs(['feed','map','mentors','profile'].includes(id)?id:'feed');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='map')setTimeout(drawUniverse,50);
+}
+
+/* ============ HIGHLIGHTS ============ */
+function renderRail(){
+  document.getElementById('rail').innerHTML=highlights.map(h=>`
+    <div class="hl" onclick="toast('Abrindo a história de ${h.n} ✨')">
+      <div class="top">${h.ic}</div>
+      <div class="bot"><div class="who"><div class="avatar" style="width:26px;height:26px;font-size:10px;background:${h.g}">${h.i}</div><div class="nm">${h.n}</div></div>
+      <div class="desc">${h.d}</div></div>
+    </div>`).join('');
+}
+
+/* ============ FEED ============ */
+function renderFeed(){
+  document.getElementById('feed').innerHTML=posts.map((p,idx)=>{
+    const s=stage[p.st];
+    return `<div class="card post">
+      <div class="post-head">${av(p.i,p.g)}
+        <div class="who"><div class="name">${p.n} <span class="pill ${s.cls}">${s.label}</span></div><div class="sub">${p.sub}</div></div>
+      </div>
+      <div style="padding:10px 16px 0"><span class="ai-tag"><span class="dot"></span> ${p.ai}</span></div>
+      <div class="post-body">${p.body}</div>
+      ${p.media?`<div class="post-media">${p.media.ic}<div class="cap">${p.media.cap}</div></div>`:''}
+      <div class="post-stats"><span id="lc${idx}">❤️ ${p.likes}</span><span>${p.cmts.length} comentários</span></div>
+      <div class="post-actions">
+        <button class="pa" id="lb${idx}" onclick="like(${idx})"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg> Curtir</button>
+        <button class="pa" onclick="toggleC(${idx})"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1121 11.5z"/></svg> Comentar</button>
+        <button class="pa" onclick="toast('História salva! Você acha ela em Meu Perfil 🔖')"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg> Salvar</button>
+      </div>
+      <div class="comments" id="cm${idx}" style="display:${p.cmts.length?'block':'none'}">
+        ${p.cmts.map(c=>`<div class="comment"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#123a6b">${c.n.split(' ').map(w=>w[0]).slice(0,2).join('')}</div><div class="bubble"><div class="cn">${c.n}</div>${c.t}</div></div>`).join('')}
+        <div class="cinput"><input placeholder="Escreva algo gentil…" onkeydown="if(event.key==='Enter')addComment(${idx},this)"><button class="btn sm" onclick="addComment(${idx},this.previousElementSibling)">Enviar</button></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+const liked={};
+function like(i){liked[i]=!liked[i];posts[i].likes+=liked[i]?1:-1;document.getElementById('lc'+i).textContent='❤️ '+posts[i].likes;document.getElementById('lb'+i).classList.toggle('on',liked[i]);}
+function toggleC(i){const el=document.getElementById('cm'+i);el.style.display=el.style.display==='none'?'block':'none'}
+function addComment(i,input){const v=input.value.trim();if(!v)return;posts[i].cmts.push({n:'Tais Santos',t:v});renderFeed();toggleC(i);toast('Comentário publicado 💬');}
+
+/* ============ SUGGESTIONS ============ */
+function renderSuggestions(){
+  document.getElementById('suggestions').innerHTML=suggestions.map((s,i)=>`
+    <div class="sugg">${av(s.i,s.g).replace('44px','40px').replace('44px','40px')}
+      <div class="who"><div class="name">${s.n}</div><div class="rz">${s.rz}</div>
+        <span class="why-link" onclick="openAffinity(${i})">🕸️ Por que combinamos?</span></div>
+      <button class="conn-btn" id="cn${i}" onclick="connect(${i})">Conectar</button>
+    </div>`).join('');
+}
+function connect(i){const b=document.getElementById('cn'+i);b.textContent='Pedido enviado ✓';b.classList.add('done');b.disabled=true;toast('Avisamos '+suggestions[i].n+' que você quer conversar 🤝');}
+
+/* ---- Oportunidades ---- */
+function renderOpps(){
+  document.getElementById('opps').innerHTML=oportunidades.map(o=>`
+    <div class="opp"><div class="oi">${o.ic}</div>
+      <div><div class="ot">${o.t}</div><div class="orz">✨ ${o.rz}</div>
+        <div class="opp-cta" onclick="toast('${o.cta} — combinado! 🎯')">${o.cta} →</div></div>
+    </div>`).join('');
+}
+
+/* ---- Match aprofundado: teia de afinidade ---- */
+function openAffinity(i){
+  const s=suggestions[i];
+  const H=90+s.fios.length*40;
+  const cy=H/2, ny=(k)=>60+k*((H-120)/(Math.max(1,s.fios.length-1)));
+  let lines='',nodes='';
+  s.fios.forEach((f,k)=>{
+    const y=s.fios.length===1?cy:ny(k);
+    lines+=`<line x1="60" y1="${cy}" x2="200" y2="${y}" stroke="#00bdf2" stroke-width="1.2" opacity=".55"/>
+            <line x1="340" y1="${cy}" x2="200" y2="${y}" stroke="${s.sc}" stroke-width="1.2" opacity=".55"/>`;
+    nodes+=`<circle cx="200" cy="${y}" r="15" fill="#0a376b" stroke="#00bdf2"/><text x="200" y="${y+6}" text-anchor="middle" font-size="15">${f.ic}</text>`;
+  });
+  const svg=`<svg viewBox="0 0 400 ${H}" style="width:100%">
+    ${lines}
+    <circle cx="60" cy="${cy}" r="26" fill="#ee2d67"/><text x="60" y="${cy+6}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">TS</text>
+    <text x="60" y="${cy+42}" text-anchor="middle" font-size="11" fill="#9db6d8">Você</text>
+    <circle cx="340" cy="${cy}" r="26" fill="${s.sc}"/><text x="340" y="${cy+6}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${s.i}</text>
+    <text x="340" y="${cy+42}" text-anchor="middle" font-size="11" fill="#9db6d8">${s.n.split(' ')[0]}</text>
+    ${nodes}
+  </svg>`;
+  document.getElementById('modalContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="ai-tag"><span class="dot"></span> Por que vocês combinam</span><button class="cbtn" onclick="closeModal()">✕</button></div>
+    <p class="mut2" style="font-size:12.5px;margin-bottom:6px">Os fios que ligam você e <b style="color:var(--txt)">${s.n}</b> na Teia:</p>
+    ${svg}
+    <div class="fio-list">${s.fios.map(f=>`<div class="fio"><span class="fic">${f.ic}</span><span class="ft">${f.t}</span></div>`).join('')}</div>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="closeModal();toast('Avisamos ${s.n} que você quer conversar 🤝')">Quero conversar com ${s.n.split(' ')[0]}</button>`;
+  document.getElementById('modalBg').classList.add('show');
+}
+
+/* ---- Constelação viva ---- */
+function openConstelacao(key){
+  const c=constelacoes[key];
+  document.getElementById('modalContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="font-size:19px">${c.ic} ${c.nome}</h3><button class="cbtn" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex">${c.membros_av.map((m,k)=>`<div class="avatar" style="width:30px;height:30px;font-size:11px;background:${m.g};border:2px solid var(--card);margin-left:${k?'-8px':'0'}">${m.i}</div>`).join('')}</div>
+      <span class="mut2" style="font-size:12.5px">${c.membros} pessoas nessa constelação ✦</span>
+    </div>
+    <div style="font-weight:700;font-size:13px;margin-top:16px">💬 Pergunta da semana</div>
+    <div class="quest">${c.pergunta}</div>
+    <button class="btn sm" style="width:100%;margin-top:10px" onclick="toast('Sua resposta foi pra constelação 💬')">Responder</button>
+    <div style="font-weight:700;font-size:13px;margin-top:18px">🤝 Alguém aqui pode te ajudar</div>
+    <div class="helper">
+      <div class="avatar" style="width:44px;height:44px;font-size:15px;background:${c.ajuda.g}">${c.ajuda.i}</div>
+      <div style="flex:1"><div style="font-weight:700;font-size:13.5px">${c.ajuda.n}</div><div class="mut2" style="font-size:12px">${c.ajuda.txt}</div></div>
+    </div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="closeModal();toast('Mandamos um oi pra ${c.ajuda.n.split(' ')[0]} 💛')">Falar com ${c.ajuda.n.split(' ')[0]}</button>`;
+  document.getElementById('modalBg').classList.add('show');
+}
+
+/* ============ MENTORS (com limite de vagas) ============ */
+function capLine(m){
+  const full=m.taken>=m.slots, pct=Math.round(m.taken/m.slots*100);
+  return `<div class="cap-bar ${full?'full':''}">${full?'💛 Agenda cheia — conversando com '+m.slots+' de '+m.slots+' alunos':'Conversando com '+m.taken+' de '+m.slots+' alunos'}<div class="cb"><i style="width:${pct}%"></i></div></div>`;
+}
+function renderMentorsMini(){
+  document.getElementById('mentorsMini').innerHTML=mentors.slice(0,2).map((m,i)=>`
+    <div class="sugg">${av(m.i,m.g).replace('44px','40px').replace('44px','40px')}
+      <div class="who"><div class="name">${m.n}</div><div class="rz">${m.role}</div>${capLine(m)}</div>
+    </div>`).join('');
+}
+function renderMentorGrid(){
+  document.getElementById('mentorGrid').innerHTML=mentors.map((m,i)=>{
+    const s=stage[m.st], full=m.taken>=m.slots;
+    return `<div class="card mentor">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="avatar" style="width:52px;height:52px;font-size:17px;background:${m.g}">${m.i}</div>
+        <div><div style="font-weight:800">${m.n}</div><div class="muted" style="font-size:12.5px">${m.role}</div><span class="pill ${s.cls}" style="margin-top:5px">${s.label}</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--mut);line-height:1.5;margin-top:12px">${m.why}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">
+        ${m.topics.map(t=>`<span class="pill" style="background:var(--card2);color:var(--mut);border:1px solid var(--line)">${t}</span>`).join('')}
+      </div>
+      ${capLine(m)}
+      <button class="btn ${full?'ghost':''} sm" style="width:100%;margin-top:12px" onclick="askMentor(${i})">${full?'Agenda cheia — achar alguém parecido':'Quero conversar'}</button>
+    </div>`;
+  }).join('');
+}
+function askMentor(i){
+  const m=mentors[i];
+  if(m.taken>=m.slots){
+    toast('A '+m.n+' já está com as 5 vagas cheias 💛 Te apresentamos a '+(m.alt||'Camila')+', que passou por algo muito parecido!');
+  }else{
+    m.taken++; renderMentorGrid(); renderMentorsMini();
+    toast('Combinado! Avisamos '+m.n+' que você quer conversar 🧭');
+  }
+}
+
+/* ============ COMPOSE ============ */
+function openCompose(){
+  document.getElementById('modalContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="font-size:18px">Conta pra galera 💬</h3><button class="cbtn" onclick="closeModal()">✕</button></div>
+    <div class="composer" style="margin-bottom:12px"><div class="avatar" style="width:44px;height:44px;font-size:16px;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div>
+      <div><div style="font-weight:700">Tais Santos</div><div class="mut2" style="font-size:12px">1º EM · Praça SP</div></div></div>
+    <textarea id="newPost" placeholder="Uma conquista, uma dúvida ou algo que você aprendeu. Isso pode ajudar alguém que tá começando 💛" style="width:100%;min-height:120px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--txt);font-size:14.5px;outline:none;font-family:inherit;resize:vertical"></textarea>
+    <div class="ai-tag" style="margin-top:12px"><span class="dot"></span> A gente mostra seu post pra quem tem o mesmo sonho</div>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="publish()">Publicar</button>`;
+  document.getElementById('modalBg').classList.add('show');
+  setTimeout(()=>document.getElementById('newPost')?.focus(),100);
+}
+function publish(){
+  const v=document.getElementById('newPost').value.trim();
+  if(!v){toast('Escreve algo pra compartilhar 🙂');return;}
+  posts.unshift({n:'Tais Santos',i:'TS',g:'linear-gradient(135deg,#ee2d67,#008ed4)',st:'em1',sub:'1º EM · Praça SP · agora',ai:'Mostramos pra quem tem o mesmo sonho',body:v,media:null,likes:0,cmts:[]});
+  closeModal(); renderFeed(); toast('Publicado! ✨ Já mostramos pra quem tá começando.');
+}
+
+/* ============ MIRROR ============ */
+function openMirror(){
+  document.getElementById('modalContent').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="ai-tag"><span class="dot"></span> Alguém que começou igualzinho você</span><button class="cbtn" onclick="closeModal()">✕</button></div>
+    <div class="vs" style="margin:18px 0"><div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#ee2d67,#008ed4)">TS</div><div style="font-weight:700;margin-top:8px">Você agora</div><div class="mut2" style="font-size:12px">1º EM · sonha com Med</div></div>
+      <div class="arrow">→</div>
+      <div class="person"><div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto;background:linear-gradient(135deg,#00bdf2,#008ed4)">MA</div><div style="font-weight:700;margin-top:8px">A Marina hoje</div><div class="mut2" style="font-size:12px">Medicina · USP</div></div></div>
+    <div style="background:var(--card2);border-radius:14px;padding:16px;font-size:14px;line-height:1.7">
+      <b>O que vocês têm em comum:</b><br>• Escola pública em São Paulo<br>• Entraram no ISMART no Ensino Fundamental<br>• Mesma constelação: Ciências<br>• O sonho de cursar Medicina 🩺</div>
+    <p style="font-size:13.5px;color:var(--mut);margin:14px 0;line-height:1.55">A Marina começou <b style="color:var(--pri2)">bem onde você está</b>. Falar com ela é quase falar com o seu futuro. Que tal mandar um oi? 💜</p>
+    <button class="btn" style="width:100%" onclick="closeModal();toast('Oi enviado pra Marina 💜 Ela adora ajudar!')">Mandar um oi pra Marina</button>`;
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show')}
+
+/* ============ TEIA (mapa de pessoas) ============ */
+const universeNodes=[];
+function buildNodes(){
+  universeNodes.length=0;
+  const people=[
+    {n:'Você · 1º EM',st:'you',x:.5,y:.5,r:9},
+    {n:'Marina · Med USP',st:'sup',x:.66,y:.34,r:7},
+    {n:'João Pedro · dev',st:'alu',x:.78,y:.6,r:7},
+    {n:'Bianca · 3º EM',st:'em3',x:.34,y:.35,r:6},
+    {n:'Rafael · Direito',st:'sup',x:.3,y:.66,r:6},
+    {n:'Dr. André · médico',st:'alu',x:.6,y:.75,r:7},
+    {n:'Camila · Med USP',st:'sup',x:.72,y:.46,r:6},
+    {n:'Sofia · 2º EM',st:'em2',x:.44,y:.6,r:5},
+    {n:'Lucas · 8º EF',st:'ef8',x:.5,y:.28,r:5},
+    {n:'Ana · 9º EF',st:'ef9',x:.4,y:.5,r:5},
+    {n:'Pedro · Eng USP',st:'sup',x:.85,y:.4,r:6},
+    {n:'Julia · 1º EM',st:'em1',x:.2,y:.5,r:5},
+    {n:'Marcos · 8º EF',st:'ef8',x:.58,y:.6,r:4},
+    {n:'Bruna · advogada',st:'alu',x:.24,y:.78,r:6},
+    {n:'Thiago · professor',st:'alu',x:.86,y:.7,r:6}
+  ];
+  people.forEach(p=>universeNodes.push({...p,color:stage[p.st].color}));
+}
+const edges=[[0,1],[0,3],[0,7],[0,9],[1,6],[1,5],[3,7],[4,5],[6,10],[0,8],[8,9],[5,13],[10,14],[1,11],[7,12],[0,6]];
+let uCanvas,uCtx,uW,uH,tSel=-1;
+function drawUniverse(){uCanvas=document.getElementById('universe');if(!uCanvas)return;const r=uCanvas.getBoundingClientRect();uW=uCanvas.width=r.width;uH=uCanvas.height=r.height;uCtx=uCanvas.getContext('2d');if(!universeNodes.length)buildNodes();paintUniverse();}
+function paintUniverse(){
+  uCtx.clearRect(0,0,uW,uH);
+  edges.forEach(([a,b])=>{const A=universeNodes[a],B=universeNodes[b];const gr=uCtx.createLinearGradient(A.x*uW,A.y*uH,B.x*uW,B.y*uH);gr.addColorStop(0,A.color+'55');gr.addColorStop(1,B.color+'55');uCtx.strokeStyle=gr;uCtx.lineWidth=1;uCtx.beginPath();uCtx.moveTo(A.x*uW,A.y*uH);uCtx.lineTo(B.x*uW,B.y*uH);uCtx.stroke();});
+  universeNodes.forEach((p,i)=>{const x=p.x*uW,y=p.y*uH,r=p.r*(i===tSel?1.5:1);uCtx.shadowBlur=i===tSel?26:14;uCtx.shadowColor=p.color;uCtx.fillStyle=p.color;uCtx.beginPath();uCtx.arc(x,y,r,0,7);uCtx.fill();uCtx.shadowBlur=0;if(p.st==='you'||i===tSel){uCtx.fillStyle='#fff';uCtx.font='600 11px Segoe UI';uCtx.textAlign='center';uCtx.fillText(p.n,x,y-r-7);}});
+}
+function universeClick(e){
+  const rect=uCanvas.getBoundingClientRect();const mx=e.clientX-rect.left,my=e.clientY-rect.top;let hit=-1;
+  universeNodes.forEach((p,i)=>{const dx=mx-p.x*uW,dy=my-p.y*uH;if(Math.sqrt(dx*dx+dy*dy)<p.r+8)hit=i;});
+  const nc=document.getElementById('nodeCard');
+  if(hit>=0){tSel=hit;paintUniverse();const p=universeNodes[hit];
+    nc.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:50%;background:${p.color};box-shadow:0 0 14px ${p.color}"></div><div><div style="font-weight:800;font-size:14px">${p.n}</div><div class="mut2" style="font-size:11.5px">${p.st==='you'?'este é você ✦':'quer conhecer?'}</div></div></div>${p.st!=='you'?`<button class="btn sm" style="width:100%;margin-top:10px" onclick="toast('Pedido enviado 🤝');document.getElementById('nodeCard').style.display='none'">Conectar</button>`:''}`;
+    nc.style.display='block';nc.style.left=Math.min(p.x*uW+14,uW-250)+'px';nc.style.top=Math.min(p.y*uH,uH-140)+'px';
+  }else{nc.style.display='none';tSel=-1;paintUniverse();}
+}
+
+/* ============ TEIA DE FUNDO ============ */
+function starfield(id,dense){
+  const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d');
+  function rz(){c.width=c.offsetWidth||window.innerWidth;c.height=c.offsetHeight||window.innerHeight}rz();
+  const n=dense||90,st=[];
+  for(let i=0;i<n;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.015,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12});
+  const LINK=140;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<st.length;i++){
+      for(let j=i+1;j<st.length;j++){
+        const dx=st[i].x-st[j].x, dy=st[i].y-st[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<LINK){ctx.globalAlpha=(1-d/LINK)*.18;ctx.strokeStyle='#00bdf2';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(st[i].x,st[i].y);ctx.lineTo(st[j].x,st[j].y);ctx.stroke();}
+      }
+    }
+    st.forEach(s=>{s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>c.width)s.vx*=-1;if(s.y<0||s.y>c.height)s.vy*=-1;s.a+=s.s;if(s.a>1||s.a<0)s.s*=-1;ctx.globalAlpha=Math.abs(s.a)*.9;ctx.fillStyle='#9ddcf9';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill();});
+    ctx.globalAlpha=1;requestAnimationFrame(loop);
+  })();
+  window.addEventListener('resize',rz);
+}
+
+/* ============ TOAST ============ */
+let toT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('show'),3000);}
+
+/* ============ INIT ============ */
+renderTabs('feed');renderRail();renderFeed();renderSuggestions();renderOpps();renderMentorsMini();renderMentorGrid();starfield('stars',90);
+document.getElementById('universe').addEventListener('click',universeClick);
+</script>
+</body>
+</html>
